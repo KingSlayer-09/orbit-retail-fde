@@ -1,0 +1,6 @@
+{
+  "name": "Orbit Retail Support",
+  "description": "Single-queue customer support ticketing app for Orbit Retail with timestamped replies and first response time tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
