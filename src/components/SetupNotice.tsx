@@ -26,13 +26,14 @@ export function SetupNotice() {
             <code className="font-mono text-xs text-ink">admin@gmail.com</code>.
           </li>
           <li className="leading-relaxed">
-            <span className="font-semibold text-ink">Add your anon key in Secrets:</span>{" "}
+            <span className="font-semibold text-ink">Add your environment variables:</span>{" "}
             Copy your public <strong>anon / publishable key</strong> from Supabase{" "}
             <strong>Settings → API</strong> and add it as{" "}
             <code className="font-mono text-xs bg-subtle px-1.5 py-0.5 rounded text-ink">
               VITE_SUPABASE_ANON_KEY
             </code>{" "}
-            in AI Studio&apos;s Secrets panel. Never use your{" "}
+            in your host&apos;s settings (Vercel{" "}
+            <strong>Settings → Environment Variables</strong> or AI Studio&apos;s Secrets panel), then redeploy. Never use your{" "}
             <code className="font-mono text-xs text-ink">service_role</code> key in browser settings.
           </li>
         </ol>
