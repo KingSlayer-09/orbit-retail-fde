@@ -13,11 +13,6 @@ interface ApiResponse {
   setHeader?: (name: string, value: string) => void;
 }
 
-const SUPABASE_URL =
-  process.env.VITE_SUPABASE_URL?.trim() ||
-  "https://zhmerhuwzliuliqhxiuc.supabase.co";
-const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY?.trim() || "";
-
 const ALLOWED_CATEGORIES = [
   "Account Security",
   "Product Safety",
@@ -225,7 +220,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return;
   }
 
-  if (!SUPABASE_ANON_KEY) {
+  const supabaseUrl =
+    process.env.VITE_SUPABASE_URL?.trim() ||
+    "https://zhmerhuwzliuliqhxiuc.supabase.co";
+  const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY?.trim() || "";
+
+  if (!supabaseAnonKey) {
     res.status(503).json({
       error:
         "Supabase authentication is not configured. Add VITE_SUPABASE_ANON_KEY in your project environment variables and redeploy.",
@@ -248,7 +248,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   try {
-    const authClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    const authClient = createClient(supabaseUrl, supabaseAnonKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const { data, error } = await authClient.auth.getUser(token);

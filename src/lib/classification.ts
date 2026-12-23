@@ -105,6 +105,11 @@ export async function classifyTicketsWithApi(
   };
 
   if (!response.ok) {
+    if (response.status === 404 && !payload.error) {
+      throw new Error(
+        "AI classification endpoint (/api/classify-tickets) was not found (HTTP 404). Make sure api/classify-tickets.ts and vercel.json are pushed and redeployed."
+      );
+    }
     throw new Error(
       payload.error || `Unable to classify tickets (HTTP ${response.status}).`
     );
